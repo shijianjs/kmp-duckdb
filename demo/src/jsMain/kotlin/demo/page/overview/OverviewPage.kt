@@ -1,16 +1,10 @@
 package demo.page.overview
 
+import demo.SiteMenu
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import demo.API_URL
-import demo.DOCS_URL
-import demo.SOURCE_URL
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
+import io.github.shijianjs.ktjs.demo.page.opensInNewTab
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.unaryPlus
@@ -20,38 +14,35 @@ import web.html.HtmlTagName
 /** Landing page: what the wrappers cover, and which page demonstrates which part. */
 internal class OverviewPage : DemoPage() {
 
-    private val texts = Binder(overviewTexts)
-
     init {
-        addLink(texts.bind(anchor("", DOCS_URL, external = true), { it.docsLink }))
-        addLink(texts.bind(anchor("", API_URL, external = true), { it.apiLink }))
-        addLink(texts.bind(anchor("", SOURCE_URL, external = true), { it.sourceLink }))
+        overviewTexts.bind(this) { copy ->
+            setTitle(copy.title)
+            setSummary(copy.summary)
+        }
 
-        val purpose = SectionBlock.NAME { show(overviewEnglish.purposeHeading) }
-        texts.bind(purpose.heading) { it.purposeHeading }
+        addLink(overviewTexts.bind(HtmlTagName.a { href = SiteMenu.DOCS_URL; opensInNewTab() }) { it.docsLink })
+        addLink(overviewTexts.bind(HtmlTagName.a { href = SiteMenu.API_URL; opensInNewTab() }) { it.apiLink })
+        addLink(overviewTexts.bind(HtmlTagName.a { href = SiteMenu.SOURCE_URL; opensInNewTab() }) { it.sourceLink })
+
+        val purpose = SectionBlock.NAME { show(overviewTexts.current.purposeHeading) }
+        overviewTexts.bind(purpose.heading) { it.purposeHeading }
         // One bound <li> per bullet, so a language switch rewrites each line in place.
         val bullets = HtmlTagName.ul {
-            List(3) { index -> texts.bind(+HtmlTagName.li()) { it.bullets.getOrNull(index).orEmpty() } }
+            List(3) { index -> overviewTexts.bind(+HtmlTagName.li()) { it.bullets.getOrNull(index).orEmpty() } }
         }
-        purpose.body.append(texts.bind(paragraph(), { it.body }), bullets)
+        purpose.body.append(overviewTexts.bind(HtmlTagName.p()) { it.body }, bullets)
 
-        val pages = SectionBlock.NAME { show(overviewEnglish.pagesHeading) }
-        texts.bind(pages.heading) { it.pagesHeading }
-        pages.body.append(texts.bind(paragraph(), { it.pagesBody }))
+        val pages = SectionBlock.NAME { show(overviewTexts.current.pagesHeading) }
+        overviewTexts.bind(pages.heading) { it.pagesHeading }
+        pages.body.append(overviewTexts.bind(HtmlTagName.p()) { it.pagesBody })
 
         body.append(purpose.root, pages.root)
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        val current = overviewTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
     }
 
     companion object : CustomElementReferenceAdapter<OverviewPage>(OverviewPage::class.js, "duckdb-overview-page") {
 
         private val overviewEnglish: OverviewTexts = OverviewTexts(
+            i18nLang = Langs.EN,
             title = "Overview",
             summary = "Kotlin/JS wrappers for DuckDB WASM, the DuckDB Node client and Apache Arrow.",
             docsLink = "Documentation",
@@ -73,6 +64,7 @@ internal class OverviewPage : DemoPage() {
                 "which is the pattern the docs recommend for consuming results.",
         )
         private val overviewChinese: OverviewTexts = OverviewTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "概览",
             summary = "面向 DuckDB WASM、DuckDB Node 客户端与 Apache Arrow 的 Kotlin/JS 封装。",
             docsLink = "使用文档",
@@ -91,9 +83,6 @@ internal class OverviewPage : DemoPage() {
             pagesBody = "控制台页在 worker 里启动 DuckDB、注册一个 CSV 并对它执行查询；" +
                 "Arrow 页不做任何 I/O：在 Kotlin 里构造表、序列化、再读回来，这正是文档推荐的消费方式。",
         )
-        private val overviewTexts: Translations<OverviewTexts> = texts(
-            Langs.EN to overviewEnglish,
-            Langs.ZH_HANS to overviewChinese,
-        )
+        private val overviewTexts: Translations<OverviewTexts> = Translations(overviewEnglish, overviewChinese)
     }
 }

@@ -7,18 +7,13 @@ import demo.arrow.ArrowTable
 import demo.duckdb.SAMPLE_SQL
 import demo.duckdb.bootDuckDb
 import demo.duckdb.thenDo
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementReferenceAdapter
 import io.github.shijianjs.ktjs.duckdb.wasm.AsyncDuckDB
-import io.github.shijianjs.ktjs.vaadin.button.createButton
-import io.github.shijianjs.ktjs.vaadin.textarea.createTextArea
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import web.events.EventHandler
-import web.html.HTMLElement
 
 /**
  * The live console: a text area, a run button and an Arrow table.
@@ -29,36 +24,39 @@ import web.html.HTMLElement
  */
 internal class ConsolePage : DemoPage() {
 
-    private val texts = Binder(consoleTexts)
+    private val status = Readout.NAME { show(consoleTexts.current.loading) }
 
-    private val status = Readout.NAME { show(consoleEnglish.loading) }
-
-    private val sql = createTextArea {
-        label = consoleEnglish.sqlLabel
+    private val sql = VaadinTagName.textArea {
+        label = consoleTexts.current.sqlLabel
         value = SAMPLE_SQL
         minRows = 6.0
     }
 
-    private val run = createButton {
-        textContent = consoleEnglish.runLabel
+    private val run = VaadinTagName.button {
+        textContent = consoleTexts.current.runLabel
         disabled = true
     }
 
     private val result: ArrowTable = ArrowTable.NAME()
-
-    /** The language the page currently shows; the status line is derived from it, not from a binder. */
-    /** The language the console is shown in; `lang` is an attribute of `HTMLElement`. */
-    private var shownIn: Lang = Langs.EN
 
     private var ready: Boolean = false
 
     private var failure: String? = null
 
     init {
+        consoleTexts.bind(this) { copy ->
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            refreshStatus()
+        }
+        // The label and the button text are properties of components, not text of a node, so each is
+        // registered on the element it belongs to.
+        consoleTexts.bind(sql) { label = it.sqlLabel }
+        consoleTexts.bind(run) { textContent = it.runLabel }
 
-        val block = SectionBlock.NAME { show(consoleEnglish.consoleHeading, consoleEnglish.consoleHint) }
-        texts.bind(block.heading) { it.consoleHeading }
-        texts.bind(block.hint) { it.consoleHint }
+        val block = SectionBlock.NAME { show(consoleTexts.current.consoleHeading, consoleTexts.current.consoleHint) }
+        consoleTexts.bind(block.heading) { it.consoleHeading }
+        consoleTexts.bind(block.hint) { it.consoleHint }
         block.body.append(sql, run, status.root, result)
         body.append(block.root)
 
@@ -78,22 +76,9 @@ internal class ConsolePage : DemoPage() {
         )
     }
 
-    override fun applyTranslation(lang: Lang) {
-        shownIn = lang
-        val current = consoleTexts[shownIn]
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
-        // The label and the button text are properties of components, not text of a node, so they are
-        // assigned here instead of going through the binder.
-        sql.label = current.sqlLabel
-        run.textContent = current.runLabel
-        refreshStatus()
-    }
-
     /** The status line reports state — loading, ready or failed — so it is rebuilt from that state. */
     private fun refreshStatus() {
-        val current = consoleTexts[shownIn]
+        val current = consoleTexts.current
         status.set(
             when {
                 failure != null -> current.failed + failure
@@ -119,6 +104,7 @@ internal class ConsolePage : DemoPage() {
     companion object : CustomElementReferenceAdapter<ConsolePage>(ConsolePage::class.js, "duckdb-console-page") {
 
         private val consoleEnglish: ConsoleTexts = ConsoleTexts(
+            i18nLang = Langs.EN,
             title = "SQL console",
             summary = "The database runs in a web worker next to this page; results come back as Apache Arrow " +
                 "tables, which the wrapper reads column by column.",
@@ -133,6 +119,7 @@ internal class ConsolePage : DemoPage() {
             failed = "DuckDB failed to start: ",
         )
         private val consoleChinese: ConsoleTexts = ConsoleTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "SQL 控制台",
             summary = "数据库运行在同页面的 web worker 里，结果以 Apache Arrow 表返回，再由封装逐列读出来。",
             consoleHeading = "DuckDB WASM",
@@ -144,9 +131,6 @@ internal class ConsolePage : DemoPage() {
             ready = "DuckDB 已就绪，点击执行即可看到 Arrow 表。",
             failed = "DuckDB 启动失败：",
         )
-        private val consoleTexts: Translations<ConsoleTexts> = texts(
-            Langs.EN to consoleEnglish,
-            Langs.ZH_HANS to consoleChinese,
-        )
+        private val consoleTexts: Translations<ConsoleTexts> = Translations(consoleEnglish, consoleChinese)
     }
 }
