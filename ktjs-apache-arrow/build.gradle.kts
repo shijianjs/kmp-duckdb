@@ -22,8 +22,8 @@ kotlin {
         useEsModules()
 
         compilerOptions {
-            // ES2015 is the output both consumers and the browser test bundle agree on.
-            target = "es2015"
+            // ES2020 is the output both consumers and the browser test bundle agree on.
+            target = "es2020"
         }
 
         // Arrow is a data library with no DOM dependency, but the wrapper's 64-bit integer and
@@ -49,7 +49,7 @@ kotlin {
 
     sourceSets {
         jsMain.dependencies {
-            implementation(npm("apache-arrow", upstreamVersion))
+            npm("apache-arrow", upstreamVersion)
 
             // `js.objects.unsafeJso` builds the props objects Arrow's factories take
             // (`DataProps`, `BuilderOptions`), and `js.collections.JsMap` is the type of the

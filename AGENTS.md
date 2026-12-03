@@ -158,7 +158,7 @@ wrapper 的目标是让上游 npm 包暴露的公开 API 在 Kotlin/JS 侧都能
   `http://host/#/console`，拼出来的 URL 会把路径接到 fragment 后面，worker 拿到的就是本页 HTML
   （报错形如 `Uncaught SyntaxError: Unexpected token '<'`）。按 `location.origin` + `location.pathname`
   的目录部分解析，见 `demo/duckdb/DuckDb.kt` 的 `assetUrl`。
-- 演示页的构建要点：`compilerOptions { target = "es2015" }`（自定义元素在 ES5 产物里无法升级）、
+- 演示页的构建要点：`compilerOptions { target = "es2020" }`（自定义元素在 ES5 产物里无法升级）、
   `copyLumoStyles` 从 npm 工作区复制 `lumo.css` / `utility.css`、`duckdbAssets` 从
   `@duckdb/duckdb-wasm/dist` 复制 wasm 与 worker（页面不依赖 CDN）。
 

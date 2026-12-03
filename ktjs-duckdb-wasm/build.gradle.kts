@@ -22,7 +22,7 @@ kotlin {
         useEsModules()
 
         compilerOptions {
-            target = "es2015"
+            target = "es2020"
         }
 
         // duckdb-wasm runs in the browser and needs a DOM (workers, fetch, streams).
@@ -43,7 +43,7 @@ kotlin {
 
     sourceSets {
         jsMain.dependencies {
-            implementation(npm("@duckdb/duckdb-wasm", upstreamVersion))
+            npm("@duckdb/duckdb-wasm", upstreamVersion)
 
             // Query results are `apache-arrow` tables, so the Arrow wrapper is part of this module's
             // public API surface: a consumer compiles against it through this module.

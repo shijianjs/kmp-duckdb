@@ -23,7 +23,7 @@ kotlin {
         nodejs()
 
         compilerOptions {
-            target = "es2015"
+            target = "es2020"
         }
 
         binaries.library()
@@ -36,7 +36,7 @@ kotlin {
 
     sourceSets {
         jsMain.dependencies {
-            implementation(npm("@duckdb/node-api", upstreamVersion))
+            npm("@duckdb/node-api", upstreamVersion)
 
             // Result rows, columns and values are typed by this module's own declarations; the
             // Arrow types are not part of the Node client's surface.

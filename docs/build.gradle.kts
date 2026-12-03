@@ -39,7 +39,7 @@ kotlin {
             // the site: no Kotlin code imports it and the wrapper does not bring it along. The
             // version is the upstream `@docusaurus/*` lockstep anchor, also pinned in the root
             // `package.json` so Dependabot keeps it in step with the wrapper's Docusaurus version.
-            implementation(npm("@docusaurus/theme-mermaid", libs.versions.docusaurus.get()))
+            npm("@docusaurus/theme-mermaid", libs.versions.docusaurus.get())
         }
     }
 }
