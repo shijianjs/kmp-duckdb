@@ -11,7 +11,7 @@
 # Kotlin toolchain and the Gradle plugins that build this repository.
 kotlin = "2.5.0"
 dokka = "2.3.0"
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.7"
 maven-publish = "0.37.0"
 
 # JetBrains Kotlin/JS type wrappers.
