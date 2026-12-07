@@ -36,7 +36,7 @@ fun main() {
             docsUrl = SiteMenu.DOCS_URL,
             apiUrl = SiteMenu.API_URL,
             sourceUrl = SiteMenu.SOURCE_URL,
-            logoSrc = "img/kmp-duckdb-logo.png",
+            logoSrc = "img/kmp-duckdb-logo.svg",
         ),
     )
 }
