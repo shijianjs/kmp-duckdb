@@ -18,6 +18,7 @@ import web.cssom.px
 import web.html.HTMLTableElement
 import web.html.HtmlTagName
 import kotlin.js.JsAny
+import io.github.shijianjs.ktjs.dom.css.dsl.invoke
 
 /**
  * The three class names the rendered table uses, and the rules that go with them.
