@@ -1,384 +1,239 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" version="1.1" id="svg58" xmlns:svg="http://www.w3.org/2000/svg" role="img" aria-label="kmp-duckdb logo">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" version="1.1" id="svg31" xmlns:svg="http://www.w3.org/2000/svg" role="img" aria-label="kmp-duckdb logo">
   <title>kmp-duckdb logo</title>
   <defs
-     id="defs34">
-    <linearGradient
-       id="head-light"
-       x1="248"
-       y1="148"
-       x2="544"
-       y2="360"
-       gradientUnits="userSpaceOnUse">
-      <stop
-         stop-color="#fff75b"
-         id="stop1" />
-      <stop
-         offset=".48"
-         stop-color="#ffdf08"
-         id="stop2" />
-      <stop
-         offset="1"
-         stop-color="#ff9400"
-         id="stop3" />
-    </linearGradient>
+     id="defs18">
     <linearGradient
        id="body-light"
-       x1="200"
-       y1="472"
-       x2="376"
-       y2="600"
+       x1="209"
+       y1="211"
+       x2="581"
+       y2="457"
        gradientUnits="userSpaceOnUse">
       <stop
-         stop-color="#fff83a"
-         id="stop4" />
+         offset="0"
+         stop-color="#ffda0b"
+         id="stop1" />
       <stop
-         offset=".48"
-         stop-color="#ffd400"
+         offset="1"
+         stop-color="#ffc400"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       id="tail-shade"
+       x1="244"
+       y1="707"
+       x2="521"
+       y2="707"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#a17cfa"
+         id="stop3" />
+      <stop
+         offset="1"
+         stop-color="#0b2dbb"
+         id="stop4" />
+    </linearGradient>
+    <linearGradient
+       id="upper-cylinder"
+       x1="545"
+       y1="508"
+       x2="916"
+       y2="508"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#0646e9"
          id="stop5" />
       <stop
          offset="1"
-         stop-color="#ff9000"
+         stop-color="#0ca9fa"
          id="stop6" />
     </linearGradient>
     <linearGradient
-       id="bill-light"
-       x1="172"
-       y1="244"
-       x2="224"
-       y2="356"
+       id="lower-cylinder"
+       x1="674"
+       y1="742"
+       x2="916"
+       y2="742"
        gradientUnits="userSpaceOnUse">
       <stop
-         stop-color="#ffd72c"
+         offset="0"
+         stop-color="#3478f8"
          id="stop7" />
       <stop
-         offset=".5"
-         stop-color="#ff9b00"
-         id="stop8" />
-      <stop
          offset="1"
-         stop-color="#f54b00"
-         id="stop9" />
+         stop-color="#3294ff"
+         id="stop8" />
     </linearGradient>
     <linearGradient
-       id="tail-light"
-       x1="380"
-       y1="780"
-       x2="800"
-       y2="776"
+       id="upper-rim"
+       x1="545"
+       y1="546"
+       x2="905"
+       y2="546"
        gradientUnits="userSpaceOnUse">
       <stop
-         stop-color="#0015d3"
-         id="stop10" />
+         offset="0"
+         stop-color="#0c2cba"
+         id="stop9" />
       <stop
-         offset=".45"
-         stop-color="#0066ff"
+         offset="1"
+         stop-color="#1b35c3"
+         id="stop10" />
+    </linearGradient>
+    <linearGradient
+       id="lower-rim"
+       x1="674"
+       y1="694"
+       x2="905"
+       y2="694"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#1a35c3"
          id="stop11" />
       <stop
          offset="1"
-         stop-color="#00caff"
+         stop-color="#1c38c6"
          id="stop12" />
     </linearGradient>
     <linearGradient
-       id="tail-edge"
-       x1="508"
-       y1="568"
-       x2="768"
-       y2="868"
+       id="diagonal-light"
+       x1="261"
+       y1="696"
+       x2="798"
+       y2="296"
        gradientUnits="userSpaceOnUse">
       <stop
-         stop-color="#00baff"
+         offset="0"
+         stop-color="#a17bff"
          id="stop13" />
       <stop
          offset="1"
-         stop-color="#00e8ed"
+         stop-color="#ffcf00"
          id="stop14" />
     </linearGradient>
     <linearGradient
        id="wing-light"
-       x1="336"
-       y1="700"
-       x2="584"
-       y2="464"
+       x1="389"
+       y1="690"
+       x2="808"
+       y2="690"
        gradientUnits="userSpaceOnUse">
       <stop
-         stop-color="#7432ff"
+         offset="0"
+         stop-color="#0c54ff"
          id="stop15" />
       <stop
-         offset=".35"
-         stop-color="#b53cff"
+         offset="1"
+         stop-color="#10c8ec"
          id="stop16" />
+    </linearGradient>
+    <linearGradient
+       id="beak-light"
+       x1="106"
+       y1="259"
+       x2="279"
+       y2="313"
+       gradientUnits="userSpaceOnUse">
       <stop
-         offset=".7"
-         stop-color="#f35bd9"
+         offset="0"
+         stop-color="#f65b00"
          id="stop17" />
       <stop
          offset="1"
-         stop-color="#ffbd32"
+         stop-color="#f7650b"
          id="stop18" />
-    </linearGradient>
-    <linearGradient
-       id="rim-light"
-       x1="368"
-       y1="512"
-       x2="796"
-       y2="240"
-       gradientUnits="userSpaceOnUse">
-      <stop
-         stop-color="#ffc0f7"
-         id="stop19" />
-      <stop
-         offset=".55"
-         stop-color="#fff7a0"
-         id="stop20" />
-      <stop
-         offset="1"
-         stop-color="#fff22c"
-         id="stop21" />
-    </linearGradient>
-    <linearGradient
-       id="upper-cylinder"
-       x1="516"
-       y1="512"
-       x2="908"
-       y2="476"
-       gradientUnits="userSpaceOnUse">
-      <stop
-         stop-color="#0034e9"
-         id="stop22" />
-      <stop
-         offset=".38"
-         stop-color="#007cff"
-         id="stop23" />
-      <stop
-         offset="1"
-         stop-color="#00c9ff"
-         id="stop24" />
-    </linearGradient>
-    <linearGradient
-       id="lower-cylinder"
-       x1="512"
-       y1="696"
-       x2="908"
-       y2="664"
-       gradientUnits="userSpaceOnUse">
-      <stop
-         stop-color="#0026d9"
-         id="stop25" />
-      <stop
-         offset=".5"
-         stop-color="#008aff"
-         id="stop26" />
-      <stop
-         offset="1"
-         stop-color="#00baff"
-         id="stop27" />
-    </linearGradient>
-    <linearGradient
-       id="cylinder-rim"
-       x1="592"
-       y1="584"
-       x2="896"
-       y2="544"
-       gradientUnits="userSpaceOnUse">
-      <stop
-         stop-color="#00baff"
-         id="stop28" />
-      <stop
-         offset="1"
-         stop-color="#00d7ff"
-         id="stop29" />
-    </linearGradient>
-    <radialGradient
-       id="eye-light"
-       cx=".32"
-       cy=".2"
-       r=".8">
-      <stop
-         stop-color="#52534b"
-         id="stop30" />
-      <stop
-         offset=".5"
-         stop-color="#17191a"
-         id="stop31" />
-      <stop
-         offset="1"
-         stop-color="#000"
-         id="stop32" />
-    </radialGradient>
-    <linearGradient
-       id="wing-glint"
-       x1="452"
-       y1="420"
-       x2="568"
-       y2="516"
-       gradientUnits="userSpaceOnUse">
-      <stop
-         stop-color="#ffb2ff"
-         stop-opacity="0"
-         id="stop33" />
-      <stop
-         offset="1"
-         stop-color="#ff9bff"
-         stop-opacity=".2"
-         id="stop34" />
     </linearGradient>
   </defs>
   <g
-     id="duck-body">
+     id="bird-body">
     <path
-       d="M268 388C196 444 164 528 172 616 176 684 208 740 260 776L432 612 508 368Z"
        fill="url(#body-light)"
-       stroke="#ff9b00"
-       stroke-width="4"
-       id="path34" />
-    <path
-       d="M272 408C204 472 184 548 188 612 188 656 204 696 228 728 204 676 200 628 208 572 216 512 244 460 288 416Z"
-       fill="#fff86a"
-       opacity=".45"
-       id="path35" />
+       d="M193 251C206 193 239 145 285 115 318 93 355 85 389 86 438 87 482 105 516 136 559 175 584 229 584 296L572 410 470 541 335 669 249 777C211 740 185 697 175 649 162 590 178 528 205 481 223 450 247 424 270 400 251 390 239 375 231 357L193 251Z"
+       id="path18" />
   </g>
   <g
-     id="duck-head">
+     id="g19">
     <path
-       d="M204 244C212 156 280 92 372 92 476 84 564 156 576 248 588 324 544 392 488 436 440 472 368 488 312 452 260 420 220 376 208 320 200 292 200 268 204 244Z"
-       fill="url(#head-light)"
-       stroke="#ff9a00"
-       stroke-width="4"
-       id="path36" />
-    <path
-       d="M216 236C228 156 292 100 376 100 416 96 452 108 480 120 436 104 392 104 356 108 288 116 240 164 220 236Z"
-       fill="#fffac0"
-       opacity=".75"
-       id="path37" />
-  </g>
-  <g
-     id="duck-bill">
-    <path
-       d="M112 252C128 244 144 260 172 256 196 252 204 236 220 236 236 236 244 260 256 276 268 292 284 300 272 316 260 336 236 352 204 356 164 360 132 340 120 316 108 296 96 268 112 252Z"
-       fill="url(#bill-light)"
-       stroke="#f16b00"
-       stroke-width="4"
-       id="path38" />
-    <path
-       d="M120 260C136 256 148 268 176 264 200 260 208 248 220 248 228 248 236 260 240 268 212 288 168 296 136 280 124 276 116 268 120 260Z"
-       fill="#ffc72a"
-       opacity=".7"
-       id="path39" />
-    <path
-       d="M124 308C160 336 224 344 264 312 248 336 220 344 192 340 160 336 136 328 124 308Z"
-       fill="#e94b00"
-       opacity=".55"
-       id="path40" />
-  </g>
-  <g
-     id="duck-eye">
-    <path
-       d="M356 236C356 260 340 280 316 280 292 280 276 260 276 236 276 212 292 196 316 196 340 196 356 212 356 236Z"
-       fill="url(#eye-light)"
-       stroke="#080b13"
-       stroke-width="3"
-       id="path41" />
-    <path
-       d="M292 216C292 208 300 204 308 204 316 204 320 212 316 220 312 228 304 232 296 228 292 224 292 220 292 216Z"
-       fill="#fff"
-       id="path42" />
-  </g>
-  <g
-     id="stack-rear-cylinder">
-    <path
-       d="M520 624 520 712C520 752 620 784 720 784 820 784 908 752 908 712L908 624Z"
        fill="url(#lower-cylinder)"
-       stroke="#0030e5"
-       stroke-width="4"
-       id="path43" />
-    <path
-       d="M524 640C556 676 640 696 720 696 800 696 872 676 904 648L904 664C868 692 796 712 720 712 636 712 560 692 524 664Z"
-       fill="#00baff"
-       opacity=".8"
-       id="path44" />
-    <path
-       d="m 520,556 v 56 c 0,44 96,84 200,84 104,0 188,-36 188,-80 v -65.9802 l 0,-32.19802 z"
-       fill="url(#upper-cylinder)"
-       stroke="#0049e8"
-       stroke-width="4"
-       id="path45" />
-    <path
-       d="M524 572C568 604 644 620 720 620 804 620 872 600 904 572L904 584C864 612 796 632 720 632 640 632 564 612 524 588Z"
-       fill="url(#cylinder-rim)"
-       id="path46" />
-    <path
-       d="M520 416 520 516C520 560 616 592 720 592 824 592 908 556 908 516L908 416Z"
-       fill="url(#upper-cylinder)"
-       stroke="#0054e9"
-       stroke-width="4"
-       id="path47" />
-    <path
-       d="M528 436 528 508C528 536 592 564 660 572 596 568 544 552 524 528L524 432Z"
-       fill="#00d4ff"
-       opacity=".3"
-       id="path48" />
-    <path
-       d="M520 408C520 368 616 344 720 344 824 344 908 372 908 412 908 452 824 476 720 476 616 476 520 448 520 408Z"
-       fill="#00b8f8"
-       stroke="#0089f1"
-       stroke-width="4"
-       id="path49" />
-    <path
-       d="M532 408C532 376 620 356 720 356 816 356 896 380 896 412 896 440 816 464 720 464 620 464 532 436 532 408Z"
-       fill="url(#tail-light)"
-       id="path50" />
-    <path
-       d="M540 408C540 376 628 360 724 360 812 360 884 380 892 404 860 380 796 372 728 372 640 372 576 384 540 408Z"
-       fill="#5ee7ff"
-       opacity=".65"
-       id="path51" />
-    <path
-       d="M544 440C596 460 656 468 724 468 808 468 868 452 896 432 872 460 800 476 720 476 648 476 580 460 544 440Z"
-       fill="#6ceaff"
-       opacity=".8"
-       id="path52" />
+       d="M320 697 895 649C908 649 915 658 915 673V718C915 754 902 775 875 790 851 804 817 809 783 814L322 838C281 838 249 814 248 778V735Z"
+       id="path19" />
   </g>
   <g
-     id="duck-tail">
-    <rect
-       opacity="1" fill="#002dc8" fill-opacity="1" stroke-width="1.21655"
-       id="rect58"
-       width="265.25607"
-       height="112.91304"
-       x="288.5556"
-       y="714.90826" />
+     id="middle-cylinder-cavities">
     <path
-       d="M384 696 540 552 780 788C808 816 812 844 784 868 772 880 752 884 728 884L612 884C580 884 556 876 532 856Z"
-       fill="url(#tail-light)"
-       stroke="#0055ff"
-       stroke-width="5"
-       id="path53" />
+       fill="url(#upper-rim)"
+       d="M544 559 904 521C913 528 915 538 914 549V625C914 656 893 672 854 684 808 700 742 710 675 711L544 559Z"
+       id="path20" />
     <path
-       d="M540 560 776 796C800 820 804 840 784 860 772 872 748 876 724 876L620 876C584 876 560 868 540 852L388 704 396 696 548 848C568 864 592 872 624 872L724 872C752 872 772 868 784 852 796 836 788 816 768 796L532 564Z"
-       fill="url(#tail-edge)"
-       opacity=".7"
-       id="path54" />
+       fill="url(#lower-rim)"
+       d="M674 697 903 647C909 651 908 662 903 669 889 686 856 698 815 707 778 715 738 719 699 719Z"
+       id="path21" />
   </g>
   <g
-     id="duck-wing">
+     id="middle-cylinder"
+     fill="#1833c1" fill-opacity="1">
     <path
-       d="M268 576 524 348C572 304 624 280 684 260L808 228C832 220 848 224 852 244 856 268 832 300 808 328L336 804C312 828 284 836 264 812 248 796 244 772 244 744L244 652C244 616 252 596 268 576Z"
+       fill="url(#upper-cylinder)"
+       d="M545 556 880 491 902 521C909 527 911 535 905 543 890 564 837 576 784 582 699 594 612 587 545 578Z"
+       id="path22"
+       fill-opacity="1" />
+    <path
+       fill="url(#upper-rim)"
+       d="M544 559 904 521C904 534 893 544 873 552 832 568 778 577 722 582 660 588 600 583 545 578Z"
+       id="path23"
+       fill-opacity="1" />
+  </g>
+  <g
+     id="tail">
+    <path
+       fill="url(#tail-shade)"
+       d="M386 702 525 838H322C301 838 287 826 288 808 288 795 299 783 313 771Z"
+       id="path24" />
+  </g>
+  <g
+     id="folded-wing">
+    <path
        fill="url(#wing-light)"
-       stroke="#8c4cff"
-       stroke-width="5"
-       id="path55" />
+       d="M544 560 797 811C812 826 815 842 806 858 795 878 775 890 751 890H628C588 890 558 877 530 849L386 702Z"
+       id="path25" />
+  </g>
+  <g
+     id="beak">
     <path
-       d="M272 580 528 352C580 304 632 284 688 264L812 232C828 228 840 228 844 240 828 232 816 240 800 244L688 276C620 296 576 320 532 364L280 588C264 604 256 624 256 652L256 752C248 728 248 680 252 648 252 616 256 600 272 580Z"
-       fill="url(#rim-light)"
-       id="path56" />
+       fill="#e94c00"
+       d="M119 299C126 333 153 349 186 356 206 361 226 361 240 357 255 348 266 331 273 316L249 281 119 299Z"
+       id="path26" />
     <path
-       d="M288 588 540 364C600 308 660 292 728 276L820 252C796 308 740 356 688 404L320 780C292 808 272 804 268 772L268 656C268 628 272 608 288 588Z"
-       fill="url(#wing-glint)"
-       id="path57" />
+       fill="url(#beak-light)"
+       d="M106 270C109 254 120 245 133 251 150 257 168 259 184 251 195 246 201 234 215 234 230 232 239 243 245 257 251 271 257 280 269 288 279 294 282 305 276 315 269 327 251 332 234 334 203 338 164 333 138 321 122 314 113 299 108 287 105 281 104 275 106 270Z"
+       id="path27" />
+  </g>
+  <g
+     id="eye">
     <path
-       d="M260 780C264 808 280 824 304 820 316 816 328 808 340 796L536 600 332 808C316 824 296 832 280 824 268 816 260 800 260 780Z"
-       fill="#5829ff"
-       opacity=".5"
-       id="path58" />
+       fill="#0b0b0b"
+       d="M358 237C358 259 341 277 319 277 297 277 280 259 280 237 280 214 297 195 319 195 341 195 358 214 358 237Z"
+       id="path28" />
+    <path
+       fill="#f2edf4"
+       d="M323 220C323 227 318 233 311 233 304 233 299 227 299 220 299 213 304 207 311 207 318 207 323 213 323 220Z"
+       id="path29" />
+  </g>
+  <g
+     id="g30">
+    <path
+       fill="url(#upper-cylinder)"
+       d="M545 560 786 360C838 366 884 378 903 397 912 406 916 414 916 426V495C916 515 902 528 873 539 835 554 779 563 721 568 659 572 594 567 545 560Z"
+       id="path30" />
+  </g>
+  <g
+     id="diagonal-wing">
+    <path
+       fill="url(#diagonal-light)"
+       d="M286 575 563 322C592 297 623 283 659 270 704 254 758 236 809 222 827 217 840 222 849 234 860 249 858 265 850 283 838 311 816 337 785 362L309 773C298 782 288 794 287 806 286 823 299 837 322 838 285 838 248 815 248 773V650C248 620 260 598 286 575Z"
+       id="path31" />
   </g>
 </svg>
