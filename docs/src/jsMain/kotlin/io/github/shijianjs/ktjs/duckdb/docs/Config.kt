@@ -4,6 +4,9 @@ import io.github.shijianjs.ktjs.docusaurus.config.Config
 import io.github.shijianjs.ktjs.docusaurus.config.Directions
 import io.github.shijianjs.ktjs.docusaurus.config.I18nConfig
 import io.github.shijianjs.ktjs.docusaurus.config.I18nLocaleConfig
+import io.github.shijianjs.ktjs.docusaurus.config.MarkdownConfig
+import io.github.shijianjs.ktjs.docusaurus.config.PluginConfig
+import io.github.shijianjs.ktjs.docusaurus.config.PluginOptions
 import io.github.shijianjs.ktjs.docusaurus.plugins.contentdocs.DocsOptions
 import io.github.shijianjs.ktjs.docusaurus.plugins.themeclassic.StringOrStringArray
 import io.github.shijianjs.ktjs.docusaurus.plugins.themeclassic.ThemeClassicOptions
@@ -16,6 +19,9 @@ import io.github.shijianjs.ktjs.docusaurus.sidebars.SidebarsConfig
 import io.github.shijianjs.ktjs.docusaurus.theme.ColorModes
 import io.github.shijianjs.ktjs.docusaurus.theme.Footer
 import io.github.shijianjs.ktjs.docusaurus.theme.FooterStyles
+import io.github.shijianjs.ktjs.docusaurus.theme.MermaidTheme
+import io.github.shijianjs.ktjs.docusaurus.theme.MermaidThemeByColorMode
+import io.github.shijianjs.ktjs.docusaurus.theme.MermaidThemeConfig
 import io.github.shijianjs.ktjs.docusaurus.theme.NavbarItem
 import io.github.shijianjs.ktjs.docusaurus.theme.NavbarItemPositions
 import io.github.shijianjs.ktjs.docusaurus.theme.NavbarItemTypes
@@ -71,6 +77,13 @@ fun docusaurusConfig(): Config = unsafeJso {
     // A broken internal link fails the build instead of shipping a 404 to the Pages site.
     onBrokenLinks = io.github.shijianjs.ktjs.docusaurus.config.ReportingSeverities.`throw`
 
+    // ```mermaid fences render as diagrams. Two halves, and both are needed: this flag is what
+    // compiles the fence into a `<Mermaid>` element, and the theme registered below is what provides
+    // that element in the browser.
+    markdown = unsafeJso<MarkdownConfig> {
+        mermaid = true
+    }
+
     // English is the source language; every page under `src/jsMain/resources` has a translation in
     // `i18n/zh-Hans/`, in the directory owned by the plugin that serves it.
     i18n = unsafeJso<I18nConfig> {
@@ -89,6 +102,13 @@ fun docusaurusConfig(): Config = unsafeJso {
             }
         }.unsafeCast<Record<JsAny, I18nLocaleConfig>>()
     }
+
+    // `@docusaurus/theme-mermaid` provides `@theme/Mermaid`, the element a ```mermaid fence
+    // compiles into. Its palette and look are site configuration (`themeConfig.mermaid` below).
+    // The empty options object keeps the theme a two-element `[name, options]` tuple.
+    themes = arrayOf<PluginConfig?>(
+        PluginConfig("@docusaurus/theme-mermaid", unsafeJso<PluginOptions> { }),
+    )
 
     presets = arrayOf<io.github.shijianjs.ktjs.docusaurus.config.PresetConfig?>(
         classicPreset(
@@ -166,6 +186,15 @@ fun docusaurusConfig(): Config = unsafeJso {
             darkTheme = PrismThemes.dracula
             additionalLanguages = arrayOf("bash", "kotlin", "json")
         }
+        mermaid = unsafeJso<MermaidThemeConfig> {
+            theme = unsafeJso<MermaidThemeByColorMode> {
+                light = MermaidTheme("redux-color")
+                dark = MermaidTheme("redux-dark-color")
+            }
+            options = unsafeJso<MermaidOptions> {
+                look = "neo"
+            }
+        }
         footer = Footer(
             unsafeJso<SimpleFooter> {
                 style = FooterStyles.dark
@@ -227,6 +256,15 @@ private external interface LocaleConfigs {
 
     @JsName("zh-Hans")
     var zhHans: I18nLocaleConfig?
+}
+
+/**
+ * The one key this site sets in mermaid's `Config`; upstream type is the whole `mermaidAPI.Config`,
+ * which the wrapper leaves opaque. Declared rather than built from a raw object literal so the key
+ * name and the value are checked here.
+ */
+private external interface MermaidOptions {
+    var look: String
 }
 
 /** The sidebar record: one property per sidebar id. */
