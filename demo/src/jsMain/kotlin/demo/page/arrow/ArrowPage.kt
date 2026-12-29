@@ -40,8 +40,8 @@ internal class ArrowPage : DemoPage() {
         }
 
         val block = SectionBlock.NAME { show(arrowTexts.current.roundTripHeading, arrowTexts.current.roundTripHint) }
-        arrowTexts.bind(block.heading) { it.roundTripHeading }
-        arrowTexts.bind(block.hint) { it.roundTripHint }
+        arrowTexts.bind(block.heading) { textContent = it.roundTripHeading }
+        arrowTexts.bind(block.hint) { textContent = it.roundTripHint }
         block.body.append(
             status.root,
             result,

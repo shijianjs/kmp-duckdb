@@ -20,21 +20,21 @@ internal class OverviewPage : DemoPage() {
             setSummary(copy.summary)
         }
 
-        addLink(overviewTexts.bind(HtmlTagName.a { href = SiteMenu.DOCS_URL; opensInNewTab() }) { it.docsLink })
-        addLink(overviewTexts.bind(HtmlTagName.a { href = SiteMenu.API_URL; opensInNewTab() }) { it.apiLink })
-        addLink(overviewTexts.bind(HtmlTagName.a { href = SiteMenu.SOURCE_URL; opensInNewTab() }) { it.sourceLink })
+        addLink(overviewTexts.bind(HtmlTagName.a { href = SiteMenu.DOCS_URL; opensInNewTab() }) { textContent = it.docsLink })
+        addLink(overviewTexts.bind(HtmlTagName.a { href = SiteMenu.API_URL; opensInNewTab() }) { textContent = it.apiLink })
+        addLink(overviewTexts.bind(HtmlTagName.a { href = SiteMenu.SOURCE_URL; opensInNewTab() }) { textContent = it.sourceLink })
 
         val purpose = SectionBlock.NAME { show(overviewTexts.current.purposeHeading) }
-        overviewTexts.bind(purpose.heading) { it.purposeHeading }
+        overviewTexts.bind(purpose.heading) { textContent = it.purposeHeading }
         // One bound <li> per bullet, so a language switch rewrites each line in place.
         val bullets = HtmlTagName.ul {
-            List(3) { index -> overviewTexts.bind(+HtmlTagName.li()) { it.bullets.getOrNull(index).orEmpty() } }
+            List(3) { index -> overviewTexts.bind(+HtmlTagName.li()) { textContent = it.bullets.getOrNull(index).orEmpty() } }
         }
-        purpose.body.append(overviewTexts.bind(HtmlTagName.p()) { it.body }, bullets)
+        purpose.body.append(overviewTexts.bind(HtmlTagName.p()) { textContent = it.body }, bullets)
 
         val pages = SectionBlock.NAME { show(overviewTexts.current.pagesHeading) }
-        overviewTexts.bind(pages.heading) { it.pagesHeading }
-        pages.body.append(overviewTexts.bind(HtmlTagName.p()) { it.pagesBody })
+        overviewTexts.bind(pages.heading) { textContent = it.pagesHeading }
+        pages.body.append(overviewTexts.bind(HtmlTagName.p()) { textContent = it.pagesBody })
 
         body.append(purpose.root, pages.root)
     }

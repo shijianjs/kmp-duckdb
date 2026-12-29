@@ -55,8 +55,8 @@ internal class ConsolePage : DemoPage() {
         consoleTexts.bind(run) { textContent = it.runLabel }
 
         val block = SectionBlock.NAME { show(consoleTexts.current.consoleHeading, consoleTexts.current.consoleHint) }
-        consoleTexts.bind(block.heading) { it.consoleHeading }
-        consoleTexts.bind(block.hint) { it.consoleHint }
+        consoleTexts.bind(block.heading) { textContent = it.consoleHeading }
+        consoleTexts.bind(block.hint) { textContent = it.consoleHint }
         block.body.append(sql, run, status.root, result)
         body.append(block.root)
 
