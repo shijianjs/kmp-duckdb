@@ -13,8 +13,11 @@ import web.cssom.ClassName
 import web.cssom.LineStyle
 import web.cssom.Padding
 import web.cssom.TextAlign
+import web.cssom.collapse
+import web.cssom.left
 import web.cssom.pct
 import web.cssom.px
+import web.cssom.solid
 import web.html.HTMLTableElement
 import web.html.HtmlTagName
 import kotlin.js.JsAny
