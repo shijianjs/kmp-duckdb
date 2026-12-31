@@ -21,10 +21,12 @@ DuckDBNodeApi.DuckDBInstance.create(":memory:")
 ```
 
 `DuckDBNodeApi` 是模块前面的普通 Kotlin object：`@duckdb/node-api` 是 CommonJS 包，ESM 具名导入会失败，
-所以封装导入 default 导出并为其声明类型。调用方仍写 `DuckDBNodeApi.DuckDBInstance.create(…)`。
+所以封装导入 default 导出并为其声明类型。调用方仍写 `DuckDBNodeApi.DuckDBInstance.create(…)`；带静态成员的
+类值（`DuckDBAppender`、`DuckDBDataChunk`、各值包装类等）也通过它访问。
 
-结果是原生 JS 值（`number`、`bigint`、`string` 等），保留为 `JsAny`，因为具体是哪种由列的類型决定；
-`columnTypesJson()` 会说明。本模块不依赖 Arrow。
+结果是原生 JS 值（`number`、`bigint`、`string` 等），保留为 `DuckDBValue`/`JsAny`，因为具体是哪种由列的
+类型决定；`values` 子包补充了有类型的值包装（日期、decimal、interval、list、struct、map 等）与同名工厂，
+用于构造和检查值。本模块不依赖 Arrow。
 
-本轮未覆盖：`DuckDBAppender`、完整的 `DuckDBValue` 联合、标量/表函数 API 与值转换器。清单与理由在
+唯一未纳入的上游接口是值转换器；理由见
 [`docs/development/node-api-coverage.md`](../docs/development/node-api-coverage.md)。

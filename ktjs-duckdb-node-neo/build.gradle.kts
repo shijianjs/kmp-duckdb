@@ -39,7 +39,10 @@ kotlin {
             npm("@duckdb/node-api", upstreamVersion)
 
             // Result rows, columns and values are typed by this module's own declarations; the
-            // Arrow types are not part of the Node client's surface.
+            // Arrow types are not part of the Node client's surface. `kotlin-js` provides the
+            // JS typed-array / object helpers (`js.typedarrays.Uint8Array`, `js.objects`) the
+            // value wrappers use.
+            api(libs.kotlin.js)
         }
         jsTest.dependencies {
             implementation(kotlin("test"))

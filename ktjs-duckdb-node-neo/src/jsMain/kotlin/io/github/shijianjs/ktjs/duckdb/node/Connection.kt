@@ -13,11 +13,14 @@ import kotlin.js.Promise
  * - `run*` materializes the whole result in memory, then returns it;
  * - `stream*` produces the result chunks on demand;
  * - `start*` runs the query as background tasks the caller drives;
- * - `runAndReadAll` and friends wrap those in a [DuckDBResultReader] and read everything.
+ * - `*AndRead*` wrap the result in a [DuckDBResultReader] and read it into memory.
  */
 external interface DuckDBConnection {
-    /** Shares the instance's client context. */
-    val clientContext: JsAny
+    /** The connection's client context. */
+    val clientContext: DuckDBClientContext
+
+    /** The connection's client context. */
+    fun getClientContext(): DuckDBClientContext
 
     /** Closes the connection synchronously; equivalent to [disconnectSync]. */
     fun closeSync(): Unit
@@ -56,8 +59,41 @@ external interface DuckDBConnection {
         values: Array<JsAny?>,
     ): Promise<DuckDBResultReader>
 
+    /** Runs SQL and returns a result whose chunks are produced on demand. */
+    fun stream(sql: String): Promise<DuckDBResult>
+
+    /** Runs SQL with bound values and returns a streamed result. */
+    fun stream(sql: String, values: Array<JsAny?>): Promise<DuckDBResult>
+
+    /** Runs SQL as background tasks, returning the pending result the caller drives. */
+    fun start(sql: String): Promise<DuckDBPendingResult>
+
+    /** Runs SQL with bound values as background tasks. */
+    fun start(sql: String, values: Array<JsAny?>): Promise<DuckDBPendingResult>
+
+    /** Runs SQL as background tasks and reads the result on demand. */
+    fun startStream(sql: String): Promise<DuckDBPendingResult>
+
+    /** Runs SQL with bound values as background tasks and reads the result on demand. */
+    fun startStream(sql: String, values: Array<JsAny?>): Promise<DuckDBPendingResult>
+
     /** Prepares a statement; the statement stays bound to this connection until it is destroyed. */
     fun prepare(sql: String): Promise<DuckDBPreparedStatement>
+
+    /** Extracts every statement in `sql` for individual preparation. */
+    fun extractStatements(sql: String): Promise<DuckDBExtractedStatements>
+
+    /** Creates an appender for the table `table`. */
+    fun createAppender(table: String): Promise<DuckDBAppender>
+
+    /** Creates an appender for `table` in `schema` / `catalog` (each optional). */
+    fun createAppender(table: String, schema: String?, catalog: String?): Promise<DuckDBAppender>
+
+    /** Registers a table function on this connection. */
+    fun registerTableFunction(tableFunction: DuckDBTableFunction): Unit
+
+    /** Registers a scalar function on this connection. */
+    fun registerScalarFunction(scalarFunction: DuckDBScalarFunction): Unit
 
     /** The names of the tables `query` references; `qualified` prefixes them with schema and catalog. */
     fun getTableNames(query: String, qualified: Boolean): Array<String>

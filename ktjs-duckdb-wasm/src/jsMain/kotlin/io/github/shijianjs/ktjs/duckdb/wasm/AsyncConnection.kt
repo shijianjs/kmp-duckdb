@@ -2,7 +2,7 @@
 
 package io.github.shijianjs.ktjs.duckdb.wasm
 
-import io.github.shijianjs.ktjs.duckdb.arrow.Table
+import io.github.shijianjs.ktjs.arrow.Table
 import kotlin.js.JsAny
 import kotlin.js.Promise
 

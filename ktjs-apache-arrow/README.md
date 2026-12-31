@@ -1,8 +1,8 @@
 # ktjs-apache-arrow
 
 Kotlin/JS declarations for [`apache-arrow`](https://www.npmjs.com/package/apache-arrow) 21.2.0: data
-types, schemas, vectors, tables and the Arrow IPC entry points. Pubished as
-`io.github.shijianjs:ktjs-apache-arrow:21.2.0-kt.1`.
+types, schemas, vectors, tables, the builder subclasses, the Arrow IPC readers/writers and the
+visitor. Published as `io.github.shijianjs:ktjs-apache-arrow:21.2.0-kt.1`.
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -18,12 +18,12 @@ val restored = tableFromIPC(tableToIPC(table))
 Covered: the numeric enums (`Type`, `BufferType`, `DateUnit`, `TimeUnit`, `Precision`, `UnionMode`,
 `IntervalUnit`, `MetadataVersion`, `MessageHeader`, `CompressionType`), every `DataType` subclass,
 `Field` / `Schema`, `Data` / `makeData`, `Vector` / `makeVector`, the row readers, `RecordBatch`,
-`Table` / `makeTable` / `tableFromArrays`, the builder entry points (`makeBuilder`,
-`vectorFromArray`, `tableFromJSON`), the `isArrow*` type guards and the IPC functions
-(`tableToIPC`, `tableFromIPC`).
+`Table` / `makeTable` / `tableFromArrays`, the builders (`makeBuilder` and every concrete builder in
+`ktjs.arrow.builder`), the `isArrow*` type guards, the IPC functions (`tableToIPC`, `tableFromIPC`),
+the `io` byte streams, the `ipc` readers/writers/messages, `compressionRegistry`, the `util` type
+comparison helpers and the `Visitor` signatures.
 
-Not covered in this pass: the per-type builder classes, `Visitor`, the message / record-batch readers
-and writers, `ByteStream`, `compressionRegistry` and the `util` helpers. The list with reasons is in
+The only upstream surface left out is the rest of the `util` namespace; reasons are in
 [`docs/development/arrow-coverage.md`](../docs/development/arrow-coverage.md).
 
 The declarations follow the upstream `.d.ts` literally: a member typed as a union, a string literal

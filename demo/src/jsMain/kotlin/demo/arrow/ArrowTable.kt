@@ -6,7 +6,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
 import io.github.shijianjs.ktjs.dom.webcomponent.attachStyledShadow
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementReferenceAdapter
-import io.github.shijianjs.ktjs.duckdb.arrow.Table
+import io.github.shijianjs.ktjs.arrow.Table
 import web.cssom.BorderCollapse
 import web.cssom.CSSStyleSheet
 import web.cssom.ClassName

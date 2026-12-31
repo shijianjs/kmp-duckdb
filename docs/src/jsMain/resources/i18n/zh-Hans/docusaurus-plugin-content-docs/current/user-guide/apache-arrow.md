@@ -16,7 +16,7 @@ flowchart LR
 ## 构造表
 
 ```kotlin
-import io.github.shijianjs.ktjs.duckdb.arrow.tableFromArrays
+import io.github.shijianjs.ktjs.arrow.tableFromArrays
 import js.buffer.ArrayBufferLike
 import js.objects.unsafeJso
 import js.typedarrays.Int32Array
@@ -49,9 +49,9 @@ val value = column?.get(1.0)              // 20.0
 ## 序列化
 
 ```kotlin
-import io.github.shijianjs.ktjs.duckdb.arrow.IPCTypes
-import io.github.shijianjs.ktjs.duckdb.arrow.tableFromIPC
-import io.github.shijianjs.ktjs.duckdb.arrow.tableToIPC
+import io.github.shijianjs.ktjs.arrow.IPCTypes
+import io.github.shijianjs.ktjs.arrow.tableFromIPC
+import io.github.shijianjs.ktjs.arrow.tableToIPC
 
 val bytes = tableToIPC(table)                     // 上游默认：stream 容器
 val fileBytes = tableToIPC(table, IPCTypes.file, null)  // file 容器，不压缩
@@ -75,9 +75,16 @@ Timestamp(TimeUnits.MILLISECOND) // 单位被检查，而不是传数字
 IPC 容器（`IPCWriteType` 与 `IPCTypes.file` / `IPCTypes.stream`）、`Data` 的 buffer 槽位
 （`BufferType`）同理。
 
-## 尚未建模的部分
+## 表之外的接口
 
-封装覆盖 DuckDB 使用方需要的部分：数据类型、`Field`/`Schema`、`Data`、`Vector`、`RecordBatch`、
-`Table`、表级 builder、类型守卫与 IPC 函数。其余上游接口——各类型的 builder（`IntBuilder` 等）、
-visitor、message 与 record batch 的读写器、`compressionRegistry` 以及 `util` 命名空间——记录在
-`docs/development/arrow-coverage.md`，让缺口可见而不是被隐含。
+子包按上游目录镜像：
+
+- `ktjs.arrow.builder`：全部具体 builder（`Int32Builder`、`Utf8Builder` 等），可不经 `makeBuilder` 直接写列。
+- `ktjs.arrow.io`：`ByteStream`、`AsyncByteStream`、`AsyncByteQueue` 与可读/可写接口。
+- `ktjs.arrow.ipc`：`RecordBatchReader` / `RecordBatchWriter`（stream、file、JSON 三套）、
+  `MessageReader` / `AsyncMessageReader` / `JSONMessageReader`；`compressionRegistry` 在
+  `ktjs.arrow.ipc.compression`。
+- `ktjs.arrow.visitor`：`Visitor` 及全部 `visit*` 签名。
+
+`compareSchemas`、`compareFields`、`compareTypes` 以顶层函数（以及 `arrowUtil`，即上游 `util` 命名空间）提供；
+`util` 的其余成员是 Arrow 内部工具，按 `docs/development/arrow-coverage.md` 明确不纳入。

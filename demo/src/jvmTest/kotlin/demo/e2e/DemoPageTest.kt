@@ -55,6 +55,20 @@ class DemoPageTest {
     }
 
     @RetryingTest(maxAttempts = 2)
+    fun `the SQL input fills the console block`(page: Page) {
+        openPage(page)
+        openConsole(page)
+
+        val input = page.locator("#demo duckdb-console-page vaadin-text-area").first()
+        val width = input.boundingBox()?.width ?: error("the SQL input has no box")
+        val container = input.evaluate("(el) => el.parentElement.getBoundingClientRect().width") as Number
+        assertTrue(
+            width > container.toDouble() * 0.8,
+            "the SQL input fills its block: $width of $container",
+        )
+    }
+
+    @RetryingTest(maxAttempts = 2)
     fun `the language switch rewrites the page in place`(page: Page) {
         openPage(page)
         openConsole(page)

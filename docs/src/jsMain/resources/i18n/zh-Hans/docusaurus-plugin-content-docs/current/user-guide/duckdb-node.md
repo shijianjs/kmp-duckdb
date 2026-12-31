@@ -50,8 +50,8 @@ DuckDBNodeApi.DuckDBInstance.create(":memory:")
 
 ## 值
 
-reader 返回原生 JS 值；封装保留为 `JsAny`，因为同一列按类型可能是 `number`、`bigint`、`string`、
-`boolean`、`null`、列表或对象：
+reader 返回原生 JS 值；封装保留为 `DuckDBValue`（`JsAny`），因为同一列按类型可能是 `number`、`bigint`、
+`string`、`boolean`、`null`、列表或对象：
 
 ```kotlin
 val rows = reader.getRows()       // Array<Array<DuckDBValue>>
@@ -62,19 +62,44 @@ val json = reader.getRowsJson()   // JSON 表示
 `range()` 的列是 `BIGINT`，也就是 JS `bigint`；按文本比较或显式转换，不要假定是 `number`。
 `columnTypesJson()` / `columnType(i)` 描述每列装什么，`DuckDBTypeId` 给出 id 名称。
 
+`ktjs.duckdb.node.values` 子包为需要原生值以外的情形提供了有类型的包装与上游同名工厂：`dateValue`、
+`timeValue`、`timestampValue`、`intervalValue`、`decimalValue`、`blobValue`、`uuidValue`、`listValue`、
+`structValue`、`mapValue` 等；静态成员（`DuckDBDateValue.Epoch`、`DuckDBBitValue.fromString` 等）通过
+`DuckDBNodeApi.DuckDBDateValue` 这类类值访问。
+
+## 批量写入与 chunk
+
+```kotlin
+val appender = connection.createAppender("t")
+appender.appendInteger(1.0)
+appender.appendVarchar("a")
+appender.endRow()
+appender.flushSync()
+appender.closeSync()
+```
+
+chunk 级访问用 `DuckDBNodeApi.DuckDBDataChunk.create(types, rowCount)` 创建 `DuckDBDataChunk`，按列用
+`getColumnValues` / `setColumnValues` 读写或通过 `getColumnVector` 拿向量；
+`DuckDBNodeApi.DuckDBDataChunkWriter.forAppender` 把普通行缓冲成 chunk 交给 appender。
+
 ## 预处理语句
 
 ```kotlin
 val prepared = connection.prepare("SELECT ?::INTEGER + 1 AS answer")
-prepared.bind(1.0)       // 位置参数，按索引
-prepared.bind("x")       // 或按名字，用于命名参数
+prepared.bind(arrayOf(1.0), null)  // 位置参数，按索引
+prepared.bind(arrayOf("x"), null)  // 位置值；命名参数用 JS 对象
 ```
 
-`bind` 接收 `JsAny`，原因与 `getRows` 相同：参数值由语句本身决定类型。`run`、`runAndRead`、
+`bind` 接收 `Array<DuckDBValue?>`，原因与 `getRows` 相同：参数值由语句本身决定类型。`run`、`runAndRead`、
 `runAndReadAll` 执行它，`clearBindings` 复位，`destroySync` 释放。
 
-## 尚未建模的部分
+## 进阶入口
 
-`DuckDBAppender`（批量插入，30+ 个带类型的 `append*` 方法）、完整的 `DuckDBValue` 联合
-（`DuckDBListValue`、`DuckDBStructValue` 等）以及 `DuckDBTypeId` 派生的值类型本轮不覆盖；理由记录在
+`connection.start(sql)` / `connection.startStream(sql)` 返回 `DuckDBPendingResult`，用 `runTask` /
+`runAllTasks` 推进任务；`connection.extractStatements(sql)` 逐个预处理 SQL 字符串里的语句；
+`DuckDBNodeApi.DuckDBInstanceCache.singleton` 是进程级实例缓存。`DuckDBScalarFunction` 与
+`DuckDBTableFunction`（含 Bind/Init/Info 类型）声明自定义函数 API，通过 `registerScalarFunction` /
+`registerTableFunction` 注册。
+
+唯一未纳入的上游接口是值转换器接口（DataChunk 的 `convert*` 方法直接接收裸转换器对象）；细节见
 `docs/development/node-api-coverage.md`。

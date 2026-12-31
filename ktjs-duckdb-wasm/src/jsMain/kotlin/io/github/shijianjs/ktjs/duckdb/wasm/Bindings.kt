@@ -2,7 +2,7 @@
 
 package io.github.shijianjs.ktjs.duckdb.wasm
 
-import io.github.shijianjs.ktjs.duckdb.arrow.DataType
+import io.github.shijianjs.ktjs.arrow.DataType
 import js.objects.Record
 import js.typedarrays.Uint8Array
 import kotlin.js.JsAny

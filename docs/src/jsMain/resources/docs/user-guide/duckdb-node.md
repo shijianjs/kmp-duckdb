@@ -55,9 +55,9 @@ DuckDBNodeApi.DuckDBInstance.create(":memory:")
 
 ## Values
 
-The reader gives back native JS values, which the wrapper keeps as `JsAny` because a single result
-column can hold `number`, `bigint`, `string`, `boolean`, `null`, list or object depending on its
-type:
+The reader gives back native JS values, which the wrapper keeps as `DuckDBValue` (`JsAny`) because a
+single result column can hold `number`, `bigint`, `string`, `boolean`, `null`, list or object
+depending on its type:
 
 ```kotlin
 val rows = reader.getRows()       // Array<Array<DuckDBValue>>
@@ -69,20 +69,47 @@ val json = reader.getRowsJson()   // the JSON representation
 than assuming `number`. `columnTypesJson()` / `columnType(i)` describe what each column holds, and
 `DuckDBTypeId` names the ids.
 
+The `ktjs.duckdb.node.values` package adds typed wrappers and upstream's factories for values that
+need more than a primitive: `dateValue`, `timeValue`, `timestampValue`, `intervalValue`,
+`decimalValue`, `blobValue`, `uuidValue`, `listValue`, `structValue`, `mapValue`, …. Their statics
+(`DuckDBDateValue.Epoch`, `DuckDBBitValue.fromString`, …) are reached through
+`DuckDBNodeApi.DuckDBDateValue` and friends.
+
+## Bulk writes and chunks
+
+```kotlin
+val appender = connection.createAppender("t")
+appender.appendInteger(1.0)
+appender.appendVarchar("a")
+appender.endRow()
+appender.flushSync()
+appender.closeSync()
+```
+
+For chunk-level access, `DuckDBNodeApi.DuckDBDataChunk.create(types, rowCount)` builds a
+`DuckDBDataChunk` whose columns are read/written with `getColumnValues` / `setColumnValues` or whose
+vectors are reached with `getColumnVector`; `DuckDBNodeApi.DuckDBDataChunkWriter.forAppender` buffers
+plain rows into chunks for an appender.
+
 ## Prepared statements
 
 ```kotlin
 val prepared = connection.prepare("SELECT ?::INTEGER + 1 AS answer")
-prepared.bind(1.0)       // positional, by index
-prepared.bind("x")       // or by name, for named parameters
+prepared.bind(arrayOf(1.0), null)  // positional, by index
+prepared.bind(arrayOf("x"), null)  // positional value; named bindings use a JS object
 ```
 
-`bind` accepts a `JsAny` for the same reason `getRows` returns one: the parameter value is typed by
-the statement. `run`, `runAndRead` and `runAndReadAll` execute it, `clearBindings` resets it, and
-`destroySync` frees it.
+`bind` accepts `Array<DuckDBValue?>` for the same reason `getRows` returns values: the parameter value
+is typed by the statement. `run`, `runAndRead` and `runAndReadAll` execute it, `clearBindings`
+resets it, and `destroySync` frees it.
 
-## What is not modelled
+## Advanced entry points
 
-`DuckDBAppender` (bulk insert, 30+ typed `append*` methods), the full `DuckDBValue` union
-(`DuckDBListValue`, `DuckDBStructValue`, …) and `DuckDBTypeId`'s derived value types are out of
-scope for this pass; they are listed with reasons in `docs/development/node-api-coverage.md`.
+`connection.start(sql)` / `connection.startStream(sql)` return a `DuckDBPendingResult` whose tasks you
+drive with `runTask` / `runAllTasks`; `connection.extractStatements(sql)` prepares each statement in a
+SQL string; `DuckDBNodeApi.DuckDBInstanceCache.singleton` is the process-wide instance cache.
+`DuckDBScalarFunction` and `DuckDBTableFunction` (with their Bind/Init/Info types) declare the
+user-defined function API and are registered with `registerScalarFunction` / `registerTableFunction`.
+
+The value converter interfaces are the only upstream surface left out (the `convert*` methods on data
+chunks accept the raw converter object); details are in `docs/development/node-api-coverage.md`.

@@ -10,9 +10,11 @@ import demo.duckdb.thenDo
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementReferenceAdapter
 import io.github.shijianjs.ktjs.duckdb.wasm.AsyncDuckDB
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import web.cssom.pct
 import web.events.EventHandler
 
 /**
@@ -30,6 +32,7 @@ internal class ConsolePage : DemoPage() {
         label = consoleTexts.current.sqlLabel
         value = SAMPLE_SQL
         minRows = 6.0
+        inlineStyle.width = 100.pct
     }
 
     private val run = VaadinTagName.button {

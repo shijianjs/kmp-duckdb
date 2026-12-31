@@ -9,10 +9,10 @@ import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementReferenceAdapter
-import io.github.shijianjs.ktjs.duckdb.arrow.Table
-import io.github.shijianjs.ktjs.duckdb.arrow.tableFromArrays
-import io.github.shijianjs.ktjs.duckdb.arrow.tableFromIPC
-import io.github.shijianjs.ktjs.duckdb.arrow.tableToIPC
+import io.github.shijianjs.ktjs.arrow.Table
+import io.github.shijianjs.ktjs.arrow.tableFromArrays
+import io.github.shijianjs.ktjs.arrow.tableFromIPC
+import io.github.shijianjs.ktjs.arrow.tableToIPC
 import js.buffer.ArrayBufferLike
 import js.objects.unsafeJso
 import js.typedarrays.Int32Array

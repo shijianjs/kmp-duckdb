@@ -1,5 +1,6 @@
 package io.github.shijianjs.ktjs.duckdb.node
 
+import io.github.shijianjs.ktjs.duckdb.node.values.DuckDBValue
 import kotlin.js.JsAny
 import kotlin.js.Promise
 import kotlin.js.unsafeCast
@@ -12,14 +13,9 @@ import kotlin.js.unsafeCast
  * but external declarations in a file that carries the annotation, while the value aliases below are
  * ordinary declarations.
  *
- * Upstream `DuckDBValue` is a large union — bigint, boolean, number, string, plus the wrappers for
- * dates, times, decimals, intervals, lists, structs and maps. Every one of those is a JS primitive or
- * a JS object with a documented shape, so Kotlin sees them as [JsAny]; the concrete helper types
- * (`DuckDBDateValue`, …) are tracked as pending items in `docs/development/node-api-coverage.md`.
+ * Upstream `DuckDBValue` is a large union — bigint, boolean, number, string, plus the value wrappers
+ * in the `values` package (dates, times, decimals, intervals, lists, structs, maps, …).
  */
-
-/** Upstream `DuckDBValue`: one cell of a result. */
-typealias DuckDBValue = JsAny
 
 /** Upstream `JS`: a value converted to its plain JavaScript form. */
 typealias JS = JsAny

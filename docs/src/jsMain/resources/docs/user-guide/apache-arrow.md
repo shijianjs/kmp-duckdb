@@ -20,7 +20,7 @@ flowchart LR
 ## Building a table
 
 ```kotlin
-import io.github.shijianjs.ktjs.duckdb.arrow.tableFromArrays
+import io.github.shijianjs.ktjs.arrow.tableFromArrays
 import js.buffer.ArrayBufferLike
 import js.objects.unsafeJso
 import js.typedarrays.Int32Array
@@ -55,9 +55,9 @@ name.
 ## Serializing
 
 ```kotlin
-import io.github.shijianjs.ktjs.duckdb.arrow.IPCTypes
-import io.github.shijianjs.ktjs.duckdb.arrow.tableFromIPC
-import io.github.shijianjs.ktjs.duckdb.arrow.tableToIPC
+import io.github.shijianjs.ktjs.arrow.IPCTypes
+import io.github.shijianjs.ktjs.arrow.tableFromIPC
+import io.github.shijianjs.ktjs.arrow.tableToIPC
 
 val bytes = tableToIPC(table)                     // upstream's default: a stream container
 val fileBytes = tableToIPC(table, IPCTypes.file, null)  // a file container, no compression
@@ -82,10 +82,19 @@ Timestamp(TimeUnits.MILLISECOND) // the unit is checked, not passed as a number
 The same holds for the IPC container (`IPCWriteType` with `IPCTypes.file` / `IPCTypes.stream`) and for
 the buffer slots of `Data` (`BufferType`).
 
-## What is not modelled
+## Beyond tables
 
-The wrapper covers what a DuckDB consumer needs: data types, `Field`/`Schema`, `Data`, `Vector`,
-`RecordBatch`, `Table`, the table-level builders, the type guards and the IPC functions. The
-remaining upstream surface — the per-type builders (`IntBuilder`, …), visitors, the message and
-record-batch readers/writers, `compressionRegistry` and the `util` namespace — is tracked in
-`docs/development/arrow-coverage.md`, so the gap is visible instead of implied.
+The subpackages mirror upstream's directories:
+
+- `ktjs.arrow.builder` — every concrete builder (`Int32Builder`, `Utf8Builder`, …), for writing
+  columns by hand instead of through `makeBuilder`.
+- `ktjs.arrow.io` — `ByteStream`, `AsyncByteStream`, `AsyncByteQueue` and the readable/writable
+  interfaces.
+- `ktjs.arrow.ipc` — `RecordBatchReader` / `RecordBatchWriter` (stream, file and JSON variants),
+  `MessageReader` / `AsyncMessageReader` / `JSONMessageReader`, plus `compressionRegistry` in
+  `ktjs.arrow.ipc.compression`.
+- `ktjs.arrow.visitor` — `Visitor` with every `visit*` signature.
+
+`compareSchemas`, `compareFields` and `compareTypes` are exposed as top-level functions (and through
+`arrowUtil`, upstream's `util` namespace). The rest of `util` is internal Arrow machinery and is
+documented as out of scope in `docs/development/arrow-coverage.md`.

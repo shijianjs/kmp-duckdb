@@ -1,7 +1,8 @@
 # ktjs-apache-arrow
 
 [`apache-arrow`](https://www.npmjs.com/package/apache-arrow) 21.2.0 的 Kotlin/JS 声明：数据类型、schema、
-向量、表以及 Arrow IPC 入口。发布坐标为 `io.github.shijianjs:ktjs-apache-arrow:21.2.0-kt.1`。
+向量、表、各类 builder、Arrow IPC 读写器与 visitor。发布坐标为
+`io.github.shijianjs:ktjs-apache-arrow:21.2.0-kt.1`。
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -17,11 +18,11 @@ val restored = tableFromIPC(tableToIPC(table))
 已覆盖：数值枚举（`Type`、`BufferType`、`DateUnit`、`TimeUnit`、`Precision`、`UnionMode`、`IntervalUnit`、
 `MetadataVersion`、`MessageHeader`、`CompressionType`）、全部 `DataType` 子类、`Field` / `Schema`、
 `Data` / `makeData`、`Vector` / `makeVector`、行读取器、`RecordBatch`、`Table` / `makeTable` /
-`tableFromArrays`、构造入口（`makeBuilder`、`vectorFromArray`、`tableFromJSON`）、`isArrow*` 类型守卫，
-以及 IPC 函数（`tableToIPC`、`tableFromIPC`）。
+`tableFromArrays`、构造入口（`makeBuilder` 与 `ktjs.arrow.builder` 下全部具体 builder）、`isArrow*` 类型守卫、
+IPC 函数（`tableToIPC`、`tableFromIPC`）、`io` 字节流、`ipc` 读写器与消息、`compressionRegistry`、`util`
+类型比较辅助以及 `Visitor` 签名。
 
-本轮未覆盖：各类型的 builder 类、`Visitor`、message 与 record batch 的读写器、`ByteStream`、
-`compressionRegistry` 以及 `util` 辅助函数。完整清单与理由在
+唯一未纳入的上游接口是 `util` 命名空间的其余辅助函数；理由见
 [`docs/development/arrow-coverage.md`](../docs/development/arrow-coverage.md)。
 
 声明严格照抄上游 `.d.ts`：上游写成联合、字符串字面量或枚举的成员，在这里不会退化成 `String` / `Double` /

@@ -17,11 +17,12 @@
 ## 项目概况与模块结构
 
 `kmp-duckdb` 为 DuckDB 与 Apache Arrow 的 npm 包提供 Kotlin/JS wrapper（本阶段只做 JS 目标）。一个上游 npm
-包 = 一个 Gradle 模块 = 一个 Kotlin 包：
+包 = 一个 Gradle 模块 = 一个 Kotlin 包；`ktjs-apache-arrow` 是 Apache Arrow 的独立 wrapper（包路径不带
+`duckdb`），只是因为它与 DuckDB 是上下游关系才和两个 DuckDB 模块放在同一个仓库：
 
 | 模块 | npm 包 | 上游源码 clone | Kotlin 包 |
 | --- | --- | --- | --- |
-| `ktjs-apache-arrow` | `apache-arrow@21.2.0` | `S:\workspace\github\apache\arrow-js` | `io.github.shijianjs.ktjs.duckdb.arrow` |
+| `ktjs-apache-arrow` | `apache-arrow@21.2.0` | `S:\workspace\github\apache\arrow-js` | `io.github.shijianjs.ktjs.arrow` |
 | `ktjs-duckdb-wasm` | `@duckdb/duckdb-wasm@1.32.0` | `S:\workspace\github\duckdb\duckdb-wasm`（tag `v1.32.0`） | `io.github.shijianjs.ktjs.duckdb.wasm` |
 | `ktjs-duckdb-node-neo` | `@duckdb/node-api@2.0.0-r.1` | `S:\workspace\github\duckdb\duckdb-node-neo` | `io.github.shijianjs.ktjs.duckdb.node` |
 
@@ -75,10 +76,14 @@ wrapper 的目标是让上游 npm 包暴露的公开 API 在 Kotlin/JS 侧都能
 ### Kotlin/JS 声明的硬性约束（踩过，别再踩）
 
 - **`@file:JsModule` 文件只能放 external 声明**。工厂函数、常量 `object`、`typealias` 一律拆到普通文件：
-  arrow 在 `ArrowSupport.kt`，wasm 在 `WasmSupport.kt`，node 在 `NodeApiAccess.kt` / `Results.kt`。
+  arrow 在 `ArrowSupport.kt` / `UtilFunctions.kt`（各子包的工厂在同包的普通文件里，如 `values/TemporalValues.kt`
+  的 `dateValue`），wasm 在 `WasmSupport.kt`，node 在 `NodeApiAccess.kt` / `Results.kt` / `values/*Values.kt`。
+- 子包镜像上游目录，不要把所有声明堆在根包：arrow 有 `builder` / `io` / `ipc`（含 `ipc.metadata`、
+  `ipc.compression`）/ `visitor`；node 有 `values` 与 `vectors`。
 - 上游类是 CommonJS 包（`@duckdb/node-api`）时，具名导入在 ESM 下报 `Named export ... not found`。改为
   `@JsName("default") external val duckdbModule: DuckDBModule`（default 导出就是这个命名空间对象），再用普通
   `object DuckDBNodeApi` 转发；静态成员放 `external interface`，因为 `external class` 不能带 companion。
+  值包装类没有具名导入可依赖，实例化走 `NodeApiAccess.kt` 里的 `constructN`（对 `duckdbModule` 上的类值 `new`）。
 - `external class X : Logger` 会报「未实现抽象成员」。上游接口只当结构描述用，实现由
   `unsafeCast` 出来的普通函数返回：`voidLogger()` / `consoleLogger(level)`。
 - `js.typedarrays` 的 `TypedArray` 需要 4 个类型参数，`ArrayBufferLike` 在 **`js.buffer`** 而不是

@@ -23,11 +23,13 @@ DuckDBNodeApi.DuckDBInstance.create(":memory:")
 
 `DuckDBNodeApi` is a plain Kotlin object in front of the module: `@duckdb/node-api` is CommonJS, so a
 named ESM import fails and the wrapper imports the default export and types it instead. Callers still
-write `DuckDBNodeApi.DuckDBInstance.create(…)`.
+write `DuckDBNodeApi.DuckDBInstance.create(…)`; the class values with statics (`DuckDBAppender`,
+`DuckDBDataChunk`, the value wrappers, …) are reached the same way.
 
-Results are native JS values (`number`, `bigint`, `string`, …), kept as `JsAny` because a column's
-type decides which one you get; `columnTypesJson()` describes it. There is no Arrow dependency here.
+Results are native JS values (`number`, `bigint`, `string`, …), kept as `DuckDBValue`/`JsAny` because
+a column's type decides which one you get; the `values` package adds typed wrappers (dates, decimals,
+intervals, lists, structs, maps, …) and their factories for writing and inspecting values. There is
+no Arrow dependency here.
 
-Not covered in this pass: `DuckDBAppender`, the full `DuckDBValue` union, the scalar / table function
-APIs and the value converters. The list with reasons is in
+The value converters are the only upstream surface left out; reasons are in
 [`docs/development/node-api-coverage.md`](../docs/development/node-api-coverage.md).
