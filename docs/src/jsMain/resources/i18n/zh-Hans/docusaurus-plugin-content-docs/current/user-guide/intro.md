@@ -1,6 +1,8 @@
 ---
+
 id: intro
 title: kmp-duckdb
+slug: /intro
 sidebar_position: 1
 ---
 
