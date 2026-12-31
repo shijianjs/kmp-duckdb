@@ -6,7 +6,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-- [文档](https://shijianjs.github.io/kmp-duckdb/zh-Hans/guide/duckdb-wasm)
+- [文档](https://shijianjs.github.io/kmp-duckdb/zh-Hans/user-guide/duckdb-wasm)
 - [在线演示](https://shijianjs.github.io/kmp-duckdb/demo/) —— 该页面就是在浏览器里跑这个封装
 - [API 参考](https://shijianjs.github.io/kmp-duckdb/api/)
 

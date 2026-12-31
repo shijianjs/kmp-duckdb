@@ -170,7 +170,7 @@ subprojects {
             licenses {
                 license {
                     name.set("MIT License")
-                    url.set("https://github.com/shijianjs/kmp-duckdb/blob/master/LICENSE")
+                    url.set("https://github.com/shijianjs/kmp-duckdb/blob/main/LICENSE")
                 }
             }
 

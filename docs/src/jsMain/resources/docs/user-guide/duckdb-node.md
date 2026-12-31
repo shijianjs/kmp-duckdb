@@ -1,7 +1,7 @@
 ---
 id: duckdb-node
 title: DuckDB Node client
-sidebar_position: 4
+sidebar_position: 5
 ---
 
 `ktjs-duckdb-node-neo` declares `@duckdb/node-api@2.0.0-r.1`, DuckDB's native client for Node: no

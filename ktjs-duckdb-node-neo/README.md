@@ -6,7 +6,7 @@ Kotlin/JS declarations for [`@duckdb/node-api`](https://www.npmjs.com/package/@d
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-- [Documentation](https://shijianjs.github.io/kmp-duckdb/guide/duckdb-node)
+- [Documentation](https://shijianjs.github.io/kmp-duckdb/user-guide/duckdb-node)
 - [API reference](https://shijianjs.github.io/kmp-duckdb/api/)
 
 ```kotlin

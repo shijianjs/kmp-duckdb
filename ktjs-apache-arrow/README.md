@@ -6,7 +6,7 @@ types, schemas, vectors, tables and the Arrow IPC entry points. Pubished as
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-- [Documentation](https://shijianjs.github.io/kmp-duckdb/guide/apache-arrow)
+- [Documentation](https://shijianjs.github.io/kmp-duckdb/user-guide/apache-arrow)
 - [API reference](https://shijianjs.github.io/kmp-duckdb/api/)
 
 ```kotlin

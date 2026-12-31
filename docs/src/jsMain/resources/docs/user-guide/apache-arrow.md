@@ -1,7 +1,7 @@
 ---
 id: apache-arrow
 title: Apache Arrow
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 `ktjs-apache-arrow` declares the public surface of `apache-arrow@21.2.0`. Arrow is the data format

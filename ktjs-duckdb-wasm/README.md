@@ -7,7 +7,7 @@ bundle selection helpers. Published as
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-- [Documentation](https://shijianjs.github.io/kmp-duckdb/guide/duckdb-wasm)
+- [Documentation](https://shijianjs.github.io/kmp-duckdb/user-guide/duckdb-wasm)
 - [Live demo](https://shijianjs.github.io/kmp-duckdb/demo/) — the page runs this wrapper in a browser
 - [API reference](https://shijianjs.github.io/kmp-duckdb/api/)
 

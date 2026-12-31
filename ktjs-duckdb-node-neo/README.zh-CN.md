@@ -5,7 +5,7 @@ DuckDB 的 Node 原生客户端。发布坐标为 `io.github.shijianjs:ktjs-duck
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-- [文档](https://shijianjs.github.io/kmp-duckdb/zh-Hans/guide/duckdb-node)
+- [文档](https://shijianjs.github.io/kmp-duckdb/zh-Hans/user-guide/duckdb-node)
 - [API 参考](https://shijianjs.github.io/kmp-duckdb/api/)
 
 ```kotlin

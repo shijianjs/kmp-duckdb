@@ -2,6 +2,7 @@
 id: intro
 title: kmp-duckdb
 sidebar_position: 1
+slug: /intro
 ---
 
 `kmp-duckdb` wraps three upstream npm packages in type-checked Kotlin/JS declarations, so a Kotlin
@@ -45,10 +46,10 @@ tables, so the type that crosses the boundary is the same on the server and in t
 
 ## Where to go next
 
-- **[Getting started](../guide/getting-started)** — add the modules to a project and run a first query.
-- **[Apache Arrow](../guide/apache-arrow)** — how a table is built, read and serialized.
-- **[DuckDB WASM](../guide/duckdb-wasm)** — instantiating the database in a browser page.
-- **[DuckDB Node](../guide/duckdb-node)** — the native Node client.
+- **[Getting started](./getting-started.md)** — add the modules to a project and run a first query.
+- **[Apache Arrow](./apache-arrow.md)** — how a table is built, read and serialized.
+- **[DuckDB WASM](./duckdb-wasm.md)** — instantiating the database in a browser page.
+- **[DuckDB Node](./duckdb-node.md)** — the native Node client.
 - **[Demo](https://shijianjs.github.io/kmp-duckdb/demo/)** — the same code running in a page.
 - **[API reference](https://shijianjs.github.io/kmp-duckdb/api/)** — the generated Dokka pages.
 

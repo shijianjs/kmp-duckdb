@@ -33,7 +33,7 @@ dependencies {
 ```
 
 封装自己带上了上游 npm 包，不需要再单独声明 npm 依赖。浏览器与 Node 的完整查询见
-[快速开始](https://shijianjs.github.io/kmp-duckdb/zh-Hans/guide/getting-started)，演示页可以直接跑。
+[快速开始](https://shijianjs.github.io/kmp-duckdb/zh-Hans/user-guide/getting-started)，演示页可以直接跑。
 
 ## 版本约定
 

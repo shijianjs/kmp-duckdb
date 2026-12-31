@@ -5,7 +5,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-- [文档](https://shijianjs.github.io/kmp-duckdb/zh-Hans/guide/apache-arrow)
+- [文档](https://shijianjs.github.io/kmp-duckdb/zh-Hans/user-guide/apache-arrow)
 - [API 参考](https://shijianjs.github.io/kmp-duckdb/api/)
 
 ```kotlin

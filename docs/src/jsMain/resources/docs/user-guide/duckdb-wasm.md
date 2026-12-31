@@ -1,7 +1,7 @@
 ---
 id: duckdb-wasm
 title: DuckDB WASM
-sidebar_position: 3
+sidebar_position: 4
 ---
 
 `ktjs-duckdb-wasm` declares the browser-facing `@duckdb/duckdb-wasm@1.32.0`: the async database handle,

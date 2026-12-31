@@ -35,7 +35,7 @@ dependencies {
 ```
 
 The wrapper pulls in the upstream npm package itself, so no extra npm dependency is needed. See
-[Getting started](https://shijianjs.github.io/kmp-duckdb/guide/getting-started) for a working query in
+[Getting started](https://shijianjs.github.io/kmp-duckdb/user-guide/getting-started) for a working query in
 the browser and in Node, and the demo page for a live one.
 
 ## Versioning

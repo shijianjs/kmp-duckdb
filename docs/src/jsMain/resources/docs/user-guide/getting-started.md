@@ -1,7 +1,7 @@
 ---
 id: getting-started
 title: Getting started
-sidebar_position: 1
+sidebar_position: 2
 ---
 
 The modules are published to Maven Central and are plain Kotlin/JS libraries: they declare the
