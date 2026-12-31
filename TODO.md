@@ -6,9 +6,9 @@
 本阶段只做 JS 目标。
 
 - 总计：114
-- 已完成：105
+- 已完成：106
 - 明确不做：7
-- 待完成：2
+- 待完成：1
 
 详细清单：[coverage.md](docs/development/coverage.md)
 分模块清单：[arrow-coverage.md](docs/development/arrow-coverage.md)、
@@ -18,7 +18,6 @@
 
 ### 当前待办
 
-- [ ] 首次发布：修订号已就位（API 本轮已补齐并重构分包），按 `release.yml` 走 hub 注册。
 - [ ] `ktjs-duckdb-wasm` 剩余的独立运行时测试（OPFS、`copyFileTo*`）。`selectBundle` 分支与
       `getPlatformFeatures` 已由 `:ktjs-duckdb-wasm:jsBrowserTest` 覆盖。
 
@@ -31,6 +30,8 @@
   Arrow 三页，DuckDB 真起 worker 并跑出 12 行 Arrow 结果、语言切换就地改写且结果保留、无 console 报错。
 - GitHub Actions：`ci.yml` 全绿；`pages.yml` 已发布 <https://shijianjs.github.io/kmp-duckdb/>（文档在根、
   demo 在 `/demo/`、API 在 `/api/`，中文在 `/zh-Hans/`）。
+- 首次发布 `release-1` 已完成：`ktjs-apache-arrow:21.2.0-kt.1`、`ktjs-duckdb-node-neo:2.0.0-r.1-kt.1`、
+  `ktjs-duckdb-wasm:1.32.0-kt.1` 已登记到 `maven-central-publishing` hub（等待 hub 手动 upload）。
 
 ### 注意事项
 

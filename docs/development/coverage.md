@@ -15,9 +15,9 @@
 | 状态 | 数量 |
 | --- | ---: |
 | 总计 | 114 |
-| 已完成 | 105 |
+| 已完成 | 106 |
 | 明确不做 | 7 |
-| 待完成 | 2 |
+| 待完成 | 1 |
 
 分模块：
 
@@ -26,7 +26,7 @@
 | Arrow | 50 | 49 | 1 | 0 |
 | DuckDB WASM | 7 | 6 | 1 | 0 |
 | DuckDB Node | 45 | 40 | 5 | 0 |
-| 项目事项 | 12 | 10 | 0 | 2 |
+| 项目事项 | 12 | 11 | 0 | 1 |
 
 WASM 的 7 项按「上游 `packages/duckdb-wasm/src/index.ts` 导出的子模块」计数：`bindings`、`log`、`parallel`、
 `status`、`platform`、`version`、`worker`。其中 `parallel` 排除（只导出内部线程池配置常量，语义已由
@@ -51,10 +51,11 @@ worker、加载 `duckdb-mvp.wasm`、执行 SQL 并读回 Arrow 表）。剩余�
 8. 文档站（中英双语，`docusaurusBuild` 两个 locale 均通过）。
 9. README（根与三个模块，各中英两份）、`AGENTS.md`、`TODO.md`、`docs/development/*`。
 10. `pagesSite`：根目录文档、`/demo/`、`/api/`（Dokka 聚合）三处产物齐全，本地与 Actions 均通过。
+11. 首次发布 `release-1`：`ktjs-apache-arrow:21.2.0-kt.1`、`ktjs-duckdb-node-neo:2.0.0-r.1-kt.1`、
+    `ktjs-duckdb-wasm:1.32.0-kt.1` 已通过 `release.yml` 注册到 hub。
 
 待完成：
 
-- [ ] 首次发布（`release.yml` → hub）。
 - [ ] `ktjs-duckdb-wasm` 剩余的独立运行时测试：OPFS 与 `copyFileTo*`（`selectBundle` 已覆盖）。
 
 ## 验证记录
